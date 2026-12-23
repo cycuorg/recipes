@@ -173,11 +173,11 @@ pre, pre code, .syntaxhighlighter .line, .syntaxhighlighter table td.code .line 
 <div id="tipue_search_content">
 <h1>網站地圖</h1>
 <ul>
-<li><a href="About.html">About</a></li>
-<li><a href="三餐.html">三餐</a></li>
-<li><a href="麵包.html">麵包</a></li>
-<li><a href="捲餅.html">捲餅</a></li>
-<li><a href="多層斤餅.html">多層斤餅</a></li>
+<li><a href="About.html">About</a> <button type="button" style="font-size:.8em;margin-left:6px" onclick="copyShortUrl('h000001', this)">複製短網址</button></li>
+<li><a href="三餐.html">三餐</a> <button type="button" style="font-size:.8em;margin-left:6px" onclick="copyShortUrl('h000002', this)">複製短網址</button></li>
+<li><a href="麵包.html">麵包</a> <button type="button" style="font-size:.8em;margin-left:6px" onclick="copyShortUrl('h000003', this)">複製短網址</button></li>
+<li><a href="捲餅.html">捲餅</a> <button type="button" style="font-size:.8em;margin-left:6px" onclick="copyShortUrl('h000004', this)">複製短網址</button></li>
+<li><a href="多層斤餅.html">多層斤餅</a> <button type="button" style="font-size:.8em;margin-left:6px" onclick="copyShortUrl('h000005', this)">複製短網址</button></li>
 </ul>
 
 </div><!-- /tipue_search_content -->
@@ -206,5 +206,18 @@ pre, pre code, .syntaxhighlighter .line, .syntaxhighlighter table td.code .line 
 <script src="./../static/chimper/js/bootstrap-datepicker.min.js"></script>
 <script src="./../static/chimper/js/aos.js"></script>
 <script src="./../static/chimper/js/main.js"></script>
+<script>
+async function copyShortUrl(id, button) {
+  const url = new URL('s/' + encodeURIComponent(id) + '/', document.baseURI).href;
+  try {
+    await navigator.clipboard.writeText(url);
+    const old = button.textContent;
+    button.textContent = '已複製';
+    setTimeout(() => button.textContent = old || '複製短網址', 1800);
+  } catch (e) {
+    window.prompt('請複製短網址：', url);
+  }
+}
+</script>
 </body>
 </html>
